@@ -1,0 +1,56 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  admin
+  user
+}
+
+model User {
+  id        String  @id
+  email     String  @unique
+  password  String
+  firstname String
+  lastname  String
+  role      Role    @default(user)
+  events    Event[]
+}
+
+model Category {
+  id     String  @id
+  name   String
+  events Event[]
+}
+
+model Venue {
+  id      String  @id
+  name    String
+  address String
+  city    String
+  events  Event[]
+}
+
+model Event {
+  id          String   @id
+  title       String
+  description String
+  startDate   DateTime
+  capacity    Int
+  price       Decimal  @db.Decimal(10, 2)
+  imageUrl    String?
+  createdAt   DateTime
+  updatedAt   DateTime
+
+  venueId     String
+  venue       Venue    @relation(fields: [venueId], references: [id])
+  categoryId  String
+  category    Category @relation(fields: [categoryId], references: [id])
+  organizerId String
+  organizer   User     @relation(fields: [organizerId], references: [id])
+}

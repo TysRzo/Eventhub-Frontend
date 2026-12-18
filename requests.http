@@ -1,0 +1,83 @@
+@url = http://localhost:8000
+
+### Inscription
+POST {{url}}/auth/register
+Content-Type: application/json
+
+{
+    "email": "ada@eventhub.fr",
+    "password": "Motdepasse1!",
+    "firstname": "Ada",
+    "lastname": "Lovelace"
+}
+
+### Connexion
+POST {{url}}/auth/login
+Content-Type: application/json
+
+{
+    "email": "ada@eventhub.fr",
+    "password": "Motdepasse1!"
+}
+
+### Utilisateur connecté
+GET {{url}}/auth/me
+
+### Modifier son profil
+PATCH {{url}}/auth/me
+Content-Type: application/json
+
+{
+    "email": "ada@eventhub.fr",
+    "firstname": "Ada",
+    "lastname": "Lovelace"
+}
+
+### Déconnexion
+POST {{url}}/auth/logout
+
+### Créer un événement
+POST {{url}}/events
+Content-Type: application/json
+
+{
+    "title": "Meetup TypeScript",
+    "description": "Soirée de talks autour de TypeScript",
+    "startDate": "2027-01-15T18:30:00Z",
+    "venueId": "venue-1",
+    "capacity": 50,
+    "price": 10,
+    "categoryId": "tech"
+}
+
+### Liste paginée
+GET {{url}}/events?page=1&limit=10
+
+### Consulter un événement
+GET {{url}}/events/event-1
+
+### Catégories
+GET {{url}}/categories
+
+### Lieux
+GET {{url}}/venues
+
+### Modifier un événement
+PUT {{url}}/events/event-1
+Content-Type: application/json
+
+{
+    "title": "Meetup TypeScript avancé",
+    "description": "Soirée de talks autour de TypeScript",
+    "startDate": "2027-02-01T18:30:00Z",
+    "venueId": "venue-1",
+    "capacity": 80,
+    "price": 5,
+    "categoryId": "tech"
+}
+
+### Supprimer un événement
+DELETE {{url}}/events/event-1
+
+### Compter une vue
+POST {{url}}/events/event-2/views
